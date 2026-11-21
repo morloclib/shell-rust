@@ -1,0 +1,12 @@
+name: shell-rust
+library: std
+version: 0.1.0
+homepage: https://github.com/morloclib/shell-rust
+synopsis: Rust implementations for shell operations
+description: Rust implementations for the shell module
+category: system
+license: MIT
+author: "Zebulun Arendsee"
+maintainer: "z@morloc.io"
+github: https://github.com/morloclib/shell-rust
+bug-reports: https://github.com/morloclib/shell-rust

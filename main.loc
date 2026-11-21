@@ -1,0 +1,108 @@
+--' Rust implementations of the shell module
+module shell-rust (*)
+
+import shell
+import root-rust
+
+
+-- Record type mappings
+-------------------------
+
+data Rust => FileKind = "FileKind"
+record Rust => FileStat = "FileStat"
+record Rust => FileInfo = "FileInfo"
+record Rust => ProcessResult = "ProcessResult"
+record Rust => ProcessInfo = "ProcessInfo"
+record Rust => MemInfo = "MemInfo"
+record Rust => DiskInfo = "DiskInfo"
+record Rust => SystemInfo = "SystemInfo"
+record Rust => LoadInfo = "LoadInfo"
+record Rust => DirEntry = "DirEntry"
+
+record Rust => LsOpts = "LsOpts"
+record Rust => FindOpts = "FindOpts"
+record Rust => CpOpts = "CpOpts"
+record Rust => RmOpts = "RmOpts"
+record Rust => RunOpts = "RunOpts"
+
+
+-- Sourced functions
+----------------------
+
+source Rust from "shell.rs"
+    ( "morloc_shell_path_join" as pathJoin
+    , "morloc_shell_path_split" as pathSplit
+    , "morloc_shell_path_dir" as pathDir
+    , "morloc_shell_path_base" as pathBase
+    , "morloc_shell_path_ext" as pathExt
+    , "morloc_shell_path_stem" as pathStem
+    , "morloc_shell_replace_ext" as replaceExt
+    , "morloc_shell_add_ext" as addExt
+    , "morloc_shell_drop_ext" as dropExt
+    , "morloc_shell_norm_path" as normPath
+    , "morloc_shell_is_absolute" as isAbsolute
+    , "morloc_shell_is_relative" as isRelative
+    , "morloc_shell_path_components" as pathComponents
+    , "morloc_shell_path_join" as (</>)
+    , "morloc_shell_add_ext" as (<.>)
+    , "morloc_shell_pwd" as pwd
+    , "morloc_shell_cd" as cd
+    , "morloc_shell_realpath" as realpath
+    , "morloc_shell_home_dir" as homeDir
+    , "morloc_shell_tmp_dir" as tmpDir
+    , "morloc_shell_ls" as ls
+    , "morloc_shell_ls_with" as lsWith
+    , "morloc_shell_ls_stat" as lsStat
+    , "morloc_shell_cp" as cp
+    , "morloc_shell_mv" as mv
+    , "morloc_shell_rm" as rm
+    , "morloc_shell_mkdir" as mkdir
+    , "morloc_shell_touch" as touch
+    , "morloc_shell_chmod" as chmod
+    , "morloc_shell_chown" as chown
+    , "morloc_shell_symlink" as symlink
+    , "morloc_shell_hardlink" as hardlink
+    , "morloc_shell_readlink" as readlink
+    , "morloc_shell_rename" as rename
+    , "morloc_shell_read_file" as readFile
+    , "morloc_shell_write_file" as writeFile
+    , "morloc_shell_append_file" as appendFile
+    , "morloc_shell_read_lines" as readLines
+    , "morloc_shell_write_lines" as writeLines
+    , "morloc_shell_read_bytes" as readBytes
+    , "morloc_shell_write_bytes" as writeBytes
+    , "morloc_shell_read_head" as readHead
+    , "morloc_shell_stat" as stat
+    , "morloc_shell_lstat_info" as lstatInfo
+    , "morloc_shell_file_size" as fileSize
+    , "morloc_shell_path_exists" as pathExists
+    , "morloc_shell_is_file" as isFile
+    , "morloc_shell_is_dir" as isDir
+    , "morloc_shell_glob" as glob
+    , "morloc_shell_find" as findFiles
+    , "morloc_shell_walk" as walk
+    , "morloc_shell_walk_filter" as walkFilter
+    , "morloc_shell_run" as run
+    , "morloc_shell_run_with" as runWith
+    , "morloc_shell_shell" as shell
+    , "morloc_shell_capture" as capture
+    , "morloc_shell_get_pid" as getPid
+    , "morloc_shell_get_parent_pid" as getParentPid
+    , "morloc_shell_list_processes" as listProcesses
+    , "morloc_shell_get_process" as getProcess
+    , "morloc_shell_process_children" as processChildren
+    , "morloc_shell_kill" as kill
+    , "morloc_shell_wait_pid" as waitPid
+    , "morloc_shell_uname" as uname
+    , "morloc_shell_hostname" as hostname
+    , "morloc_shell_uptime" as uptime
+    , "morloc_shell_cpu_count" as cpuCount
+    , "morloc_shell_mem_info" as memInfo
+    , "morloc_shell_disk_info" as diskInfo
+    , "morloc_shell_load_avg" as loadAvg
+    , "morloc_shell_get_env" as getEnv
+    , "morloc_shell_set_env" as setEnv
+    , "morloc_shell_unset_env" as unsetEnv
+    , "morloc_shell_environ" as environ
+    , "morloc_shell_has_env" as hasEnv
+    )

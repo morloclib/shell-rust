@@ -1,0 +1,4 @@
+module test-shell-rust (test)
+
+import shell.test (test)
+import shell-rust
