@@ -1,6 +1,6 @@
 all:
-	morloc make -o test test.loc
-	./test
+	cd test && morloc make -o test main.loc
+	test/test
 
 clean:
-	rm -rf test pools/
+	rm -rf test/test pools/
